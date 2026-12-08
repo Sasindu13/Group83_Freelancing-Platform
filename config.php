@@ -1,7 +1,7 @@
 <?php
 /**
  * Application configuration.
- * Change the database settings to match  MySQL  server.
+ * Change the database settings to match your MySQL  server.
  */
 
 define('DB_HOST', '127.0.0.1');
@@ -14,7 +14,7 @@ define('APP_NAME', 'AI FreelanceHub');
 
 // URL path of this folder on the web server, without a trailing slash.
 // e.g. http://localhost/sasindu  ->  '/sasindu'   |   site root  ->  ''
-define('BASE_URL', '/Group83_Freelancing-Platform');
+define('BASE_URL', '/aifreelancer');
 
 define('CURRENCY', '$');
 
