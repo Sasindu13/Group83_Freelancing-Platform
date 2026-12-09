@@ -3,13 +3,14 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3308
--- Generation Time: Dec 07, 2026 at 08:46 PM
+-- Generation Time: Dec 09, 2026 at 02:01 PM
 -- Server version: 9.7.4
 -- PHP Version: 8.5.13
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
+SET FOREIGN_KEY_CHECKS = 0;
 
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -249,7 +250,7 @@ CREATE TABLE IF NOT EXISTS `ai_categories` (
   `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`category_id`),
   UNIQUE KEY `uq_categories_name` (`name`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `ai_categories`
@@ -265,7 +266,9 @@ INSERT INTO `ai_categories` (`category_id`, `name`, `description`) VALUES
 (7, 'Reinforcement Learning', 'Agents that learn from rewards and simulations.'),
 (8, 'Speech & Audio AI', 'Speech-to-text, text-to-speech and audio analysis.'),
 (9, 'MLOps', 'Deployment, monitoring and lifecycle of ML models.'),
-(10, 'AI Automation & Robotics', 'Intelligent automation and robotic perception.');
+(10, 'AI Automation & Robotics', 'Intelligent automation and robotic perception.'),
+(11, 'test', 'test1 1234'),
+(12, 'test 2', 'sssss');
 
 -- --------------------------------------------------------
 
@@ -284,7 +287,7 @@ CREATE TABLE IF NOT EXISTS `ai_services` (
   PRIMARY KEY (`service_id`),
   UNIQUE KEY `uq_services_name` (`service_name`),
   KEY `fk_services_category` (`category_id`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `ai_services`
@@ -331,7 +334,7 @@ CREATE TABLE IF NOT EXISTS `assignments` (
   UNIQUE KEY `uq_assignments_project` (`project_id`),
   UNIQUE KEY `uq_assignments_proposal` (`proposal_id`),
   KEY `fk_assignments_freelancer` (`freelancer_id`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `assignments`
@@ -424,7 +427,7 @@ CREATE TABLE IF NOT EXISTS `clients` (
   `website` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`client_id`),
   UNIQUE KEY `uq_clients_user` (`user_id`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `clients`
@@ -502,7 +505,7 @@ CREATE TABLE IF NOT EXISTS `freelancers` (
   `avg_rating` decimal(3,2) NOT NULL DEFAULT '0.00',
   PRIMARY KEY (`freelancer_id`),
   UNIQUE KEY `uq_freelancers_user` (`user_id`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `freelancers`
@@ -535,7 +538,7 @@ CREATE TABLE IF NOT EXISTS `freelancer_services` (
   `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`freelancer_id`,`service_id`),
   KEY `fk_fsv_service` (`service_id`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `freelancer_services`
@@ -577,7 +580,7 @@ CREATE TABLE IF NOT EXISTS `freelancer_skills` (
   `years_experience` tinyint UNSIGNED NOT NULL DEFAULT '1',
   PRIMARY KEY (`freelancer_id`,`skill_id`),
   KEY `fk_fs_skill` (`skill_id`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `freelancer_skills`
@@ -643,7 +646,7 @@ CREATE TABLE IF NOT EXISTS `payments` (
   UNIQUE KEY `uq_payments_ref` (`transaction_ref`),
   KEY `fk_payments_assignment` (`assignment_id`),
   KEY `idx_payments_paid_at` (`paid_at`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `payments`
@@ -738,7 +741,7 @@ CREATE TABLE IF NOT EXISTS `projects` (
   KEY `fk_projects_category` (`category_id`),
   KEY `fk_projects_service` (`service_id`),
   KEY `idx_projects_status` (`status`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `projects`
@@ -876,7 +879,7 @@ CREATE TABLE IF NOT EXISTS `proposals` (
   PRIMARY KEY (`proposal_id`),
   UNIQUE KEY `uq_proposal_once` (`project_id`,`freelancer_id`),
   KEY `fk_proposals_freelancer` (`freelancer_id`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `proposals`
@@ -946,7 +949,7 @@ CREATE TABLE IF NOT EXISTS `reviews` (
   UNIQUE KEY `uq_review_once` (`assignment_id`,`reviewer_role`),
   KEY `fk_reviews_reviewer` (`reviewer_user_id`),
   KEY `fk_reviews_reviewee` (`reviewee_user_id`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `reviews`
@@ -1060,19 +1063,19 @@ CREATE TABLE IF NOT EXISTS `users` (
   `last_login` datetime DEFAULT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `uq_users_email` (`email`)
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
 --
 
 INSERT INTO `users` (`user_id`, `full_name`, `email`, `password_hash`, `phone`, `role`, `status`, `created_at`, `last_login`) VALUES
-(1, 'Admin User', 'admin@aifreelance.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0771000001', 'admin', 'active', '2026-01-01 09:00:00', '2026-12-07 16:46:00'),
+(1, 'Admin User', 'admin@aifreelance.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0771000001', 'admin', 'active', '2026-01-01 09:00:00', '2026-12-09 11:15:50'),
 (2, 'Support Admin', 'support@aifreelance.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0771000002', 'admin', 'active', '2026-01-01 09:10:00', NULL),
-(3, 'Platform Manager', 'manager@aifreelance.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0771000003', 'manager', 'active', '2026-01-01 09:20:00', '2026-12-07 16:46:05'),
+(3, 'Platform Manager', 'manager@aifreelance.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0771000003', 'manager', 'active', '2026-01-01 09:20:00', '2026-12-08 21:16:52'),
 (4, 'Nimal Perera', 'nimal@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0772000004', 'freelancer', 'active', '2026-01-05 10:00:00', NULL),
 (5, 'Ayesha Khan', 'ayesha@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0772000005', 'freelancer', 'active', '2026-01-06 10:00:00', NULL),
-(6, 'Daniel Silva', 'daniel@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0772000006', 'freelancer', 'active', '2026-01-07 10:00:00', '2026-12-07 16:46:12'),
+(6, 'Daniel Silva', 'daniel@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0772000006', 'freelancer', 'active', '2026-01-07 10:00:00', '2026-12-07 21:49:05'),
 (7, 'Priya Raman', 'priya@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0772000007', 'freelancer', 'active', '2026-01-08 10:00:00', NULL),
 (8, 'Kasun Jayawardena', 'kasun@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0772000008', 'freelancer', 'active', '2026-01-09 10:00:00', NULL),
 (9, 'Sofia Martinez', 'sofia@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0772000009', 'freelancer', 'active', '2026-01-10 10:00:00', NULL),
@@ -1080,7 +1083,7 @@ INSERT INTO `users` (`user_id`, `full_name`, `email`, `password_hash`, `phone`, 
 (11, 'Emily block', 'emily@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0772000011', 'freelancer', 'active', '2026-01-12 10:00:00', '2026-12-07 16:43:56'),
 (12, 'Tharindu Wickramasinghe', 'tharindu@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0772000012', 'freelancer', 'active', '2026-01-13 10:00:00', NULL),
 (13, 'Liam Walker', 'liam@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0772000013', 'freelancer', 'suspended', '2026-01-14 10:00:00', NULL),
-(14, 'Dr. Shalini de Mel', 'shalini@medicare.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0113000014', 'client', 'active', '2026-01-05 11:00:00', '2026-12-07 16:46:08'),
+(14, 'Dr. Shalini de Mel', 'shalini@medicare.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0113000014', 'client', 'active', '2026-01-05 11:00:00', '2026-12-07 21:48:39'),
 (15, 'Ruwan Bandara', 'ruwan@retailhub.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0113000015', 'client', 'active', '2026-01-06 11:00:00', NULL),
 (16, 'Malik Hassan', 'malik@finedge.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0113000016', 'client', 'active', '2026-01-07 11:00:00', NULL),
 (17, 'John Smith', 'john.smith@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0773000017', 'client', 'active', '2026-01-08 11:00:00', NULL),
@@ -1089,7 +1092,8 @@ INSERT INTO `users` (`user_id`, `full_name`, `email`, `password_hash`, `phone`, 
 (20, 'Dilshan Kumara', 'dilshan@logitrack.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0113000020', 'client', 'active', '2026-01-11 11:00:00', NULL),
 (21, 'Sarah Johnson', 'sarah.j@example.com', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0773000021', 'client', 'active', '2026-01-12 11:00:00', NULL),
 (22, 'Asanka Rathnayake', 'asanka@cityauto.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0113000022', 'client', 'active', '2026-01-13 11:00:00', NULL),
-(23, 'Nadeesha Gunawardena', 'nadeesha@greenenergy.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0113000023', 'client', 'active', '2026-01-14 11:00:00', NULL);
+(23, 'Nadeesha Gunawardena', 'nadeesha@greenenergy.lk', '$2y$10$XC/xf.sZI9uPxEME.xLdhe3ZBOcTCn3t2B8exKO3jE1qVP1yUT2N6', '0113000023', 'client', 'active', '2026-01-14 11:00:00', NULL),
+(24, 'arosha', 'arosha1234@gmail.com', '$2y$12$RUbhCPC.Mo1/ru5Z72yxZeleCvDDoROc7fyrC0WP0dsGFWmHeMTe.', '0779007508', 'manager', 'active', '2026-12-08 15:16:35', NULL);
 
 -- --------------------------------------------------------
 
@@ -1101,12 +1105,12 @@ DROP VIEW IF EXISTS `vw_ai_service_report`;
 CREATE TABLE IF NOT EXISTS `vw_ai_service_report` (
 `category_id` int
 ,`category_name` varchar(80)
-,`completed_projects` bigint
-,`freelancers_offering` bigint
-,`open_projects` bigint
 ,`services_count` bigint
 ,`skills_count` bigint
+,`freelancers_offering` bigint
 ,`total_projects` bigint
+,`open_projects` bigint
+,`completed_projects` bigint
 ,`total_revenue` decimal(34,2)
 );
 
@@ -1118,19 +1122,19 @@ CREATE TABLE IF NOT EXISTS `vw_ai_service_report` (
 --
 DROP VIEW IF EXISTS `vw_client_project_summary`;
 CREATE TABLE IF NOT EXISTS `vw_client_project_summary` (
-`cancelled_projects` decimal(23,0)
-,`client_id` int
-,`client_name` varchar(150)
-,`client_type` enum('individual','organization')
-,`completed_projects` decimal(23,0)
+`client_id` int
+,`user_id` int
 ,`contact_name` varchar(100)
 ,`email` varchar(120)
-,`in_progress_projects` decimal(23,0)
+,`client_name` varchar(150)
+,`client_type` enum('individual','organization')
 ,`industry` varchar(80)
-,`open_projects` decimal(23,0)
 ,`total_projects` bigint
+,`open_projects` decimal(23,0)
+,`in_progress_projects` decimal(23,0)
+,`completed_projects` decimal(23,0)
+,`cancelled_projects` decimal(23,0)
 ,`total_spent` decimal(34,2)
-,`user_id` int
 );
 
 -- --------------------------------------------------------
@@ -1141,23 +1145,23 @@ CREATE TABLE IF NOT EXISTS `vw_client_project_summary` (
 --
 DROP VIEW IF EXISTS `vw_freelancer_project_summary`;
 CREATE TABLE IF NOT EXISTS `vw_freelancer_project_summary` (
-`accepted_proposals` bigint
+`freelancer_id` int
+,`user_id` int
+,`full_name` varchar(100)
+,`email` varchar(120)
 ,`account_status` enum('active','suspended')
-,`active_projects` bigint
+,`headline` varchar(150)
+,`country` varchar(60)
+,`hourly_rate` decimal(10,2)
 ,`availability` enum('available','busy','unavailable')
 ,`avg_rating` decimal(3,2)
-,`completed_projects` bigint
-,`country` varchar(60)
-,`email` varchar(120)
-,`freelancer_id` int
-,`full_name` varchar(100)
-,`headline` varchar(150)
-,`hourly_rate` decimal(10,2)
-,`net_earnings` decimal(12,2)
 ,`skill_count` bigint
-,`total_contract_value` decimal(34,2)
 ,`total_proposals` bigint
-,`user_id` int
+,`accepted_proposals` bigint
+,`active_projects` bigint
+,`completed_projects` bigint
+,`total_contract_value` decimal(34,2)
+,`net_earnings` decimal(12,2)
 );
 
 -- --------------------------------------------------------
@@ -1168,20 +1172,20 @@ CREATE TABLE IF NOT EXISTS `vw_freelancer_project_summary` (
 --
 DROP VIEW IF EXISTS `vw_open_projects`;
 CREATE TABLE IF NOT EXISTS `vw_open_projects` (
-`budget_max` decimal(12,2)
+`project_id` int
+,`title` varchar(150)
+,`description` text
 ,`budget_min` decimal(12,2)
+,`budget_max` decimal(12,2)
+,`deadline` date
+,`created_at` datetime
 ,`category_id` int
 ,`category_name` varchar(80)
+,`service_name` varchar(120)
 ,`client_id` int
 ,`client_name` varchar(150)
-,`created_at` datetime
-,`deadline` date
-,`description` text
-,`project_id` int
 ,`proposal_count` bigint
 ,`required_skills` text
-,`service_name` varchar(120)
-,`title` varchar(150)
 );
 
 -- --------------------------------------------------------
@@ -1192,25 +1196,25 @@ CREATE TABLE IF NOT EXISTS `vw_open_projects` (
 --
 DROP VIEW IF EXISTS `vw_project_payment_summary`;
 CREATE TABLE IF NOT EXISTS `vw_project_payment_summary` (
-`agreed_amount` decimal(12,2)
-,`amount_paid` decimal(12,2)
-,`assignment_id` int
-,`assignment_status` enum('active','completed','cancelled')
+`assignment_id` int
+,`project_id` int
+,`title` varchar(150)
+,`project_status` enum('open','in_progress','completed','cancelled')
 ,`client_id` int
 ,`client_name` varchar(150)
-,`due_date` date
 ,`freelancer_id` int
 ,`freelancer_name` varchar(100)
-,`last_payment_at` datetime
-,`outstanding_amount` decimal(12,2)
-,`payment_count` bigint
-,`payment_status` enum('unpaid','partial','paid')
+,`agreed_amount` decimal(12,2)
 ,`platform_fee` decimal(12,2)
+,`amount_paid` decimal(12,2)
+,`outstanding_amount` decimal(12,2)
+,`payment_status` enum('unpaid','partial','paid')
+,`assignment_status` enum('active','completed','cancelled')
 ,`progress` tinyint unsigned
-,`project_id` int
-,`project_status` enum('open','in_progress','completed','cancelled')
 ,`start_date` date
-,`title` varchar(150)
+,`due_date` date
+,`payment_count` bigint
+,`last_payment_at` datetime
 );
 
 -- --------------------------------------------------------
@@ -1363,6 +1367,8 @@ ALTER TABLE `reviews`
 ALTER TABLE `skills`
   ADD CONSTRAINT `fk_skills_category` FOREIGN KEY (`category_id`) REFERENCES `ai_categories` (`category_id`) ON UPDATE CASCADE;
 COMMIT;
+
+SET FOREIGN_KEY_CHECKS = 1;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
